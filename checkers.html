@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Checkers</title>
+
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Checkers">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./checkers.css">
+</head>
+<body>
+  <main class="page">
+    <header class="top-bar">
+      <a href="./index.html" class="util-btn" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>Home</span>
+      </a>
+      <h1 class="page-title">Checkers</h1>
+      <div style="display:flex;gap:6px;">
+        <button type="button" id="btn-music" class="util-btn icon-only" aria-label="Toggle music" aria-pressed="true" title="Music">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </button>
+        <button type="button" id="btn-sfx" class="util-btn icon-only" aria-label="Toggle sound effects" aria-pressed="true" title="Sound effects">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="status-row" aria-label="Game status">
+      <div class="player-pill pill-red active" id="pill-red">
+        <span class="dot dot-red"></span>
+        <span>Red</span>
+        <strong id="count-red">12</strong>
+      </div>
+      <p id="turn-banner" class="turn-banner" aria-live="polite">Red's turn</p>
+      <div class="player-pill pill-dark" id="pill-dark">
+        <span class="dot dot-dark"></span>
+        <span>Black</span>
+        <strong id="count-dark">12</strong>
+      </div>
+    </section>
+
+    <div class="board-frame">
+      <div id="board" class="board" role="grid" aria-label="Checkers board"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btn-new-game" class="btn-secondary">New Game</button>
+    </div>
+  </main>
+
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <h2 id="win-title" class="modal-title">Red Wins!</h2>
+      <p id="win-sub" class="modal-sub">All opponent pieces captured.</p>
+      <button type="button" id="btn-play-again" class="btn-primary">Play Again</button>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./checkers-app.js"></script>
+  <script src="./sw-register.js" defer></script>
+</body>
+</html>

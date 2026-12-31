@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Dots &amp; Boxes</title>
+
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Dots &amp; Boxes">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./dots.css">
+</head>
+<body>
+  <!-- Setup Screen -->
+  <main id="setup-screen" class="screen active" aria-label="Dots and Boxes Setup">
+    <div class="setup-card">
+      <div class="dots-emblem" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <h1 class="setup-title">Dots &amp; Boxes</h1>
+
+      <div class="group">
+        <span class="group-label">Players</span>
+        <div class="selector-row" id="player-selector">
+          <button type="button" class="sel-btn selected" data-players="2">2</button>
+          <button type="button" class="sel-btn" data-players="3">3</button>
+          <button type="button" class="sel-btn" data-players="4">4</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="group-label">Grid Size (Dots)</span>
+        <div class="selector-row" id="size-selector">
+          <button type="button" class="sel-btn" data-size="4">4×4</button>
+          <button type="button" class="sel-btn selected" data-size="5">5×5</button>
+          <button type="button" class="sel-btn" data-size="6">6×6</button>
+        </div>
+      </div>
+
+      <div class="setup-actions">
+        <button type="button" id="btn-start" class="btn-primary">Start Game</button>
+        <button type="button" id="btn-resume" class="btn-secondary hidden">Resume Game</button>
+        <a href="./index.html" class="btn-ghost">Back to Games</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Game Screen -->
+  <main id="game-screen" class="screen" aria-label="Dots and Boxes Board">
+    <header class="top-bar">
+      <button type="button" id="btn-setup" class="util-btn" aria-label="Setup">Setup</button>
+      <a href="./index.html" class="util-btn" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>Home</span>
+      </a>
+      <button type="button" id="btn-music" class="util-btn icon-only" aria-label="Toggle music" aria-pressed="true" title="Music">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </button>
+      <button type="button" id="btn-sfx" class="util-btn icon-only" aria-label="Toggle sound effects" aria-pressed="true" title="Sound effects">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+    </header>
+
+    <section id="score-row" class="score-row" aria-label="Scores"></section>
+
+    <p id="turn-status" class="turn-status" aria-live="polite"></p>
+
+    <div class="board-card">
+      <svg id="dots-svg" class="dots-svg" role="img" aria-label="Dots and Boxes board"></svg>
+    </div>
+
+    <div class="game-actions">
+      <button type="button" id="btn-restart" class="btn-secondary">Restart Match</button>
+    </div>
+  </main>
+
+  <!-- Win Modal -->
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <h2 id="win-title" class="modal-title">Red Wins!</h2>
+      <p id="win-scores" class="modal-sub"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-win-setup" class="btn-secondary">Setup</button>
+        <button type="button" id="btn-win-again" class="btn-primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./dots-app.js"></script>
+  <script src="./sw-register.js" defer></script>
+</body>
+</html>

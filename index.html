@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Sunday Tabletop</title>
+
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sunday Tabletop">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Unified Sunday Tabletop Home Screen -->
+  <main id="home-screen" class="screen active" aria-label="Sunday Tabletop Games">
+    <div class="hub-card">
+      <h1 class="hub-title">Sunday Tabletop</h1>
+      <p class="hub-subtitle">Classic offline games for one iPad</p>
+
+      <nav class="games-grid" aria-label="Choose a game">
+        <button type="button" id="btn-open-ludo" class="hub-tile" aria-label="Play Ludo">
+          <img src="./ludo-icon-192.png" alt="" class="hub-icon" width="44" height="44">
+          <span class="hub-tile-name">Ludo</span>
+          <span class="hub-tile-meta">2–4 players</span>
+        </button>
+
+        <a href="./chess.html" class="hub-tile" aria-label="Play Chess">
+          <img src="./chess-icon-192.png" alt="" class="hub-icon" width="44" height="44">
+          <span class="hub-tile-name">Chess</span>
+          <span class="hub-tile-meta">2 players</span>
+        </a>
+
+        <a href="./checkers.html" class="hub-tile" aria-label="Play Checkers">
+          <span class="hub-icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="40" height="40">
+              <circle cx="17" cy="26" r="11" fill="#d43737" stroke="#6e1515" stroke-width="2.4"></circle>
+              <circle cx="27" cy="17" r="11" fill="#2c2622" stroke="#120f0d" stroke-width="2.4"></circle>
+              <path d="M21.5 20.5h11l.8-5.5-3.5 2.2L27 13l-2.8 4.2-3.5-2.2.8 5.5z" fill="#f5c94d"></path>
+            </svg>
+          </span>
+          <span class="hub-tile-name">Checkers</span>
+          <span class="hub-tile-meta">2 players</span>
+        </a>
+
+        <a href="./tictactoe.html" class="hub-tile" aria-label="Play Tic-Tac-Toe">
+          <span class="hub-icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke-linecap="round">
+              <line x1="22" y1="4" x2="22" y2="40" stroke="#3b332b" stroke-width="2.2" opacity="0.35"></line>
+              <line x1="4" y1="22" x2="40" y2="22" stroke="#3b332b" stroke-width="2.2" opacity="0.35"></line>
+              <line x1="6" y1="6" x2="17" y2="17" stroke="#d93b3b" stroke-width="3.8"></line>
+              <line x1="17" y1="6" x2="6" y2="17" stroke="#d93b3b" stroke-width="3.8"></line>
+              <circle cx="32.5" cy="32.5" r="6.5" stroke="#296ed1" stroke-width="3.8"></circle>
+            </svg>
+          </span>
+          <span class="hub-tile-name">Tic-Tac-Toe</span>
+          <span class="hub-tile-meta">2 players</span>
+        </a>
+
+        <a href="./dots.html" class="hub-tile hub-tile-wide" aria-label="Play Dots and Boxes">
+          <span class="hub-icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="40" height="40">
+              <rect x="11" y="11" width="22" height="22" rx="4" fill="#dfebfb" stroke="#296ed1" stroke-width="3"></rect>
+              <circle cx="11" cy="11" r="4" fill="#2c2620"></circle>
+              <circle cx="33" cy="11" r="4" fill="#2c2620"></circle>
+              <circle cx="11" cy="33" r="4" fill="#2c2620"></circle>
+              <circle cx="33" cy="33" r="4" fill="#2c2620"></circle>
+            </svg>
+          </span>
+          <span class="hub-tile-text">
+            <span class="hub-tile-name">Dots &amp; Boxes</span>
+            <span class="hub-tile-meta">2–4 players</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Minimal Ludo Start Screen -->
+  <main id="start-screen" class="screen" aria-label="Start Ludo">
+    <div class="start-card">
+      <div class="start-emblem" aria-hidden="true">
+        <span class="emblem-sq emblem-green"></span>
+        <span class="emblem-sq emblem-yellow"></span>
+        <span class="emblem-sq emblem-red"></span>
+        <span class="emblem-sq emblem-blue"></span>
+      </div>
+      <h1 class="start-title">Ludo</h1>
+
+      <div class="selector-group" role="radiogroup" aria-label="Number of players">
+        <button type="button" class="count-btn" data-count="2" aria-pressed="false">2 Players</button>
+        <button type="button" class="count-btn" data-count="3" aria-pressed="false">3 Players</button>
+        <button type="button" class="count-btn selected" data-count="4" aria-pressed="true">4 Players</button>
+      </div>
+
+      <div id="start-actions-fresh" class="start-actions">
+        <button type="button" id="btn-start" class="btn-primary">Start Game</button>
+      </div>
+
+      <div id="start-actions-resume" class="start-actions hidden">
+        <button type="button" id="btn-resume" class="btn-primary">Resume Game</button>
+        <button type="button" id="btn-start-new" class="btn-secondary">New Game</button>
+      </div>
+
+      <button type="button" id="btn-back-hub" class="btn-ghost">Back to Games</button>
+    </div>
+  </main>
+
+  <!-- Tabletop Ludo Game Screen -->
+  <main id="game-screen" class="screen" aria-label="Ludo Game Board">
+    <header class="utility-bar">
+      <button type="button" id="btn-music" class="utility-btn" aria-label="Toggle music" aria-pressed="true" title="Music">
+        <svg class="icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </button>
+      <button type="button" id="btn-sfx" class="utility-btn" aria-label="Toggle sound effects" aria-pressed="true" title="Sound effects">
+        <svg class="icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+      <button type="button" id="btn-home" class="utility-btn" aria-label="Home" title="Home">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+      </button>
+      <button type="button" id="btn-new-game" class="utility-btn utility-text-btn" aria-label="New Game">New Game</button>
+    </header>
+
+    <div class="tabletop">
+      <div class="dice-tray tray-green" data-player="green">
+        <div class="player-badge"><span class="badge-dot"></span><span class="badge-name">Green</span><span class="badge-rank"></span></div>
+        <button type="button" class="dice-box" data-player="green" aria-label="Roll Green die"></button>
+        <div class="tray-status" aria-live="polite"></div>
+      </div>
+
+      <div class="dice-tray tray-yellow" data-player="yellow">
+        <div class="player-badge"><span class="badge-dot"></span><span class="badge-name">Yellow</span><span class="badge-rank"></span></div>
+        <button type="button" class="dice-box" data-player="yellow" aria-label="Roll Yellow die"></button>
+        <div class="tray-status" aria-live="polite"></div>
+      </div>
+
+      <div class="board-wrap">
+        <svg id="board-svg" viewBox="0 0 1500 1500" role="img" aria-label="Classic 15 by 15 Ludo board">
+          <g id="board-base"></g>
+          <g id="board-highlights"></g>
+          <g id="board-tokens"></g>
+        </svg>
+      </div>
+
+      <div class="dice-tray tray-red" data-player="red">
+        <div class="player-badge"><span class="badge-dot"></span><span class="badge-name">Red</span><span class="badge-rank"></span></div>
+        <button type="button" class="dice-box" data-player="red" aria-label="Roll Red die"></button>
+        <div class="tray-status" aria-live="polite"></div>
+      </div>
+
+      <div class="dice-tray tray-blue" data-player="blue">
+        <div class="player-badge"><span class="badge-dot"></span><span class="badge-name">Blue</span><span class="badge-rank"></span></div>
+        <button type="button" class="dice-box" data-player="blue" aria-label="Roll Blue die"></button>
+        <div class="tray-status" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Quick Confirm New Game Modal -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h2 id="confirm-title" class="modal-title">Start a new game?</h2>
+      <p class="modal-text">The current match progress will be replaced.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-confirm-cancel" class="btn-secondary">Cancel</button>
+        <button type="button" id="btn-confirm-yes" class="btn-primary">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win Banner Modal -->
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card win-card">
+      <div id="win-swatch" class="win-swatch" aria-hidden="true"></div>
+      <h2 id="win-title" class="modal-title">Red Wins!</h2>
+      <p id="win-subtitle" class="modal-text">All 4 tokens reached home.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-keep-playing" class="btn-secondary">Keep Playing</button>
+        <button type="button" id="btn-play-again" class="btn-primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./app.js"></script>
+  <script src="./sw-register.js" defer></script>
+</body>
+</html>
